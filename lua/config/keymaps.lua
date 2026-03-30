@@ -4,3 +4,6 @@
 vim.keymap.set("i", "jk", "<ESC>", { silent = true })
 vim.keymap.set({ "i", "x", "n", "s" }, "<D-s>", "<cmd>w<cr><esc>", { desc = "Save file" })
 vim.keymap.set("i", "fn", "= () => {}", { silent = true })
+vim.keymap.set("n", "fp", function()
+  vim.fn.setreg("+", vim.fn.expand("%:."))
+end, { desc = "Copy file path" })
